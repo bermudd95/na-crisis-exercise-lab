@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+/* Print styles for one-page AAR export (used later) */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
