@@ -1,7 +1,8 @@
 import { useState } from "react";
+import SchedulePanel from "./components/SchedulePanel.jsx";
 
 /**
- * NA Crisis Exercise Lab — learning MVP skeleton.
+ * NA Crisis Exercise Lab — learning MVP.
  * Synthetic data only. Not enterprise crisis software.
  */
 
@@ -59,9 +60,19 @@ export default function App() {
 
       <main className="max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-6">
         {panel === "about" && <AboutPanel onStart={() => setPanel("schedule")} />}
-        {panel === "schedule" && <Placeholder title="Exercise schedule" note="Regional grid filtered by property type (Office, Studio, IndustryX, Retail, Data Center) — next." />}
-        {panel === "runner" && <Placeholder title="Inject runner" note="Step-through tabletop with timer, decision prompts, and stakeholder checkboxes — next." />}
-        {panel === "aar" && <Placeholder title="AAR & KPIs" note="Readiness metrics, open mitigations, and print-ready one-page AAR — next." />}
+        {panel === "schedule" && <SchedulePanel />}
+        {panel === "runner" && (
+          <Placeholder
+            title="Inject runner"
+            note="Step-through tabletop with timer, decision prompts, and stakeholder checkboxes — next."
+          />
+        )}
+        {panel === "aar" && (
+          <Placeholder
+            title="AAR & KPIs"
+            note="Readiness metrics, open mitigations, and print-ready one-page AAR — next."
+          />
+        )}
       </main>
 
       <footer className="border-t border-slate-800 py-6 text-center text-xs text-slate-600 font-mono no-print">
@@ -80,9 +91,9 @@ function AboutPanel({ onStart }) {
           North America Crisis Exercise &amp; AAR
         </h2>
         <p className="text-sm text-slate-300 leading-relaxed">
-          Portfolio workbench for practicing a regional crisis <strong className="text-slate-100">exercising program</strong>:
-          property-type schedule coverage, tabletop inject facilitation, stakeholder accountability, and a one-page
-          after-action report with simple readiness KPIs.
+          Portfolio workbench for practicing a regional crisis{" "}
+          <strong className="text-slate-100">exercising program</strong>: property-type schedule coverage, tabletop
+          inject facilitation, stakeholder accountability, and a one-page after-action report with simple readiness KPIs.
         </p>
         <p className="text-xs text-slate-500 leading-relaxed">
           Synthetic sites and scenarios only. Framework language is informed by common ICS/NIMS-style exercise practice
