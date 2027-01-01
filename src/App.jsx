@@ -1,5 +1,6 @@
 import { useState } from "react";
 import SchedulePanel from "./components/SchedulePanel.jsx";
+import InjectRunner from "./components/InjectRunner.jsx";
 
 /**
  * NA Crisis Exercise Lab — learning MVP.
@@ -61,16 +62,11 @@ export default function App() {
       <main className="max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-6">
         {panel === "about" && <AboutPanel onStart={() => setPanel("schedule")} />}
         {panel === "schedule" && <SchedulePanel />}
-        {panel === "runner" && (
-          <Placeholder
-            title="Inject runner"
-            note="Step-through tabletop with timer, decision prompts, and stakeholder checkboxes — next."
-          />
-        )}
+        {panel === "runner" && <InjectRunner />}
         {panel === "aar" && (
           <Placeholder
             title="AAR & KPIs"
-            note="Readiness metrics, open mitigations, and print-ready one-page AAR — next."
+            note="Readiness metrics, open mitigations, and print-ready one-page AAR — next. Will read inject-run notes from this browser."
           />
         )}
       </main>
@@ -118,19 +114,21 @@ function AboutPanel({ onStart }) {
             mitigations, and a print/PDF-friendly one-page after-action report.
           </li>
         </ol>
-        <button
-          type="button"
-          onClick={onStart}
-          className="mt-2 px-4 py-2 rounded-lg text-xs font-mono bg-amber-500/20 border border-amber-500/40 text-amber-100 hover:bg-amber-500/30"
-        >
-          Open exercise schedule
-        </button>
+        <div className="flex flex-wrap gap-2 pt-1">
+          <button
+            type="button"
+            onClick={onStart}
+            className="px-4 py-2 rounded-lg text-xs font-mono bg-amber-500/20 border border-amber-500/40 text-amber-100 hover:bg-amber-500/30"
+          >
+            Open exercise schedule
+          </button>
+        </div>
       </div>
 
       <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-4 sm:p-6 space-y-2">
         <h3 className="text-sm font-semibold text-white">Scope limits</h3>
         <ul className="text-xs text-slate-500 space-y-1.5 list-disc list-inside leading-relaxed">
-          <li>Client-side state only (localStorage in later iterations).</li>
+          <li>Client-side state (localStorage for inject notes).</li>
           <li>No live risk feeds, no real site data, no operational alerting.</li>
           <li>Behavioral threat content stays awareness/referral-level only.</li>
         </ul>
