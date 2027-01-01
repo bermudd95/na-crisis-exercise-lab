@@ -34,6 +34,13 @@ function loadSaved() {
   }
 }
 
+function formatTime(sec) {
+  const s = Math.max(0, sec);
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+}
+
 export default function InjectRunner() {
   const saved = useMemo(() => loadSaved(), []);
   const [scenarioId, setScenarioId] = useState(saved?.scenarioId || SCENARIOS[0].id);
@@ -53,7 +60,6 @@ export default function InjectRunner() {
     [injects, runLog]
   );
 
-  // Persist
   useEffect(() => {
     const payload = {
       scenarioId,
@@ -69,10 +75,18 @@ export default function InjectRunner() {
     }
   }, [scenarioId, injectIndex, runLog, timerSec, startedAt]);
 
-  // Timer tick
+  // Countdown only
   useEffect(() => {
     if (!timerRunning) return undefined;
-    const id = setInterval(() => setTimerSec((s) => s + 1), 1000);
+    const id = setInterval(() => {
+      setTimerSec((s) => {
+        if (s <= 1) {
+          setTimerRunning(false);
+          return 0;
+        }
+        return s - 1;
+      });
+    }, 1000);
     return () => clearInterval(id);
   }, [timerRunning]);
 
@@ -125,46 +139,7 @@ export default function InjectRunner() {
     setTimerRunning(false);
   };
 
-  const startInjectTimer = () => {
-    const mins = current.minutesSuggested || 5;
-    setTimerSec(mins * 60);
-    setTimerRunning(true);
-  };
-
-  const formatTime = (sec) => {
-    const s = Math.max(0, sec);
-    const m = Math.floor(s / 60);
-    const r = s % 60;
-    return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
-  };
-
-  const timerDisplay =
-    timerSec > 0 && timerRunning
-      ? formatTime(timerSec)
-      : timerSec > 0
-        ? formatTime(timerSec)
-        : "00:00";
-
-  // Countdown mode: if we started with suggested minutes, count down
-  const [countdownMode, setCountdownMode] = useState(false);
-
-  useEffect(() => {
-    if (!timerRunning || !countdownMode) return undefined;
-    const id = setInterval(() => {
-      setTimerSec((s) => {
-        if (s <= 1) {
-          setTimerRunning(false);
-          return 0;
-        }
-        return s - 1;
-      });
-    }, 1000);
-    return () => clearInterval(id);
-  }, [timerRunning, countdownMode]);
-
-  // Fix dual timer - use single approach: countdown from suggested
   const armCountdown = () => {
-    setCountdownMode(true);
     setTimerSec((current.minutesSuggested || 5) * 60);
     setTimerRunning(true);
   };
@@ -179,8 +154,8 @@ export default function InjectRunner() {
           </div>
           <h2 className="text-xl font-semibold text-white mt-1">Inject runner</h2>
           <p className="text-sm text-slate-500 mt-1 max-w-2xl leading-relaxed">
-            Step through a facilitated scenario. Capture decisions, stakeholder touchpoints, and notes for the AAR panel.
-            Learning demo only — not a live incident system.
+            Step through a facilitated scenario. Capture decisions, stakeholder touchpoints, and notes for the AAR
+            panel. Learning demo only — not a live incident system.
           </p>
         </div>
         <button
@@ -237,7 +212,6 @@ export default function InjectRunner() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        {/* Inject list */}
         <aside className="lg:col-span-4 rounded-xl border border-slate-800 bg-slate-950/50 overflow-hidden">
           <div className="px-3 py-2 border-b border-slate-800 text-[10px] font-mono uppercase text-slate-500">
             Inject sequence
@@ -252,7 +226,9 @@ export default function InjectRunner() {
                     type="button"
                     onClick={() => setInjectIndex(idx)}
                     className={`w-full text-left px-3 py-2.5 text-xs transition ${
-                      active ? "bg-amber-500/10 border-l-2 border-amber-400" : "border-l-2 border-transparent hover:bg-slate-900"
+                      active
+                        ? "bg-amber-500/10 border-l-2 border-amber-400"
+                        : "border-l-2 border-transparent hover:bg-slate-900"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -271,7 +247,6 @@ export default function InjectRunner() {
           </ol>
         </aside>
 
-        {/* Active inject */}
         <section className="lg:col-span-8 space-y-4">
           <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-4 sm:p-5 space-y-4">
             <div className="flex flex-wrap items-start justify-between gap-3">
