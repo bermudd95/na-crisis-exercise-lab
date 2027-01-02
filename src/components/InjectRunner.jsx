@@ -11,8 +11,7 @@ import {
   ClipboardList,
 } from "lucide-react";
 import { SCENARIOS, STAKEHOLDERS, getScenario } from "../data/scenarios";
-
-const STORAGE_KEY = "na-crisis-inject-run-v1";
+import { INJECT_RUN_KEY } from "../lib/storage";
 
 function emptyInjectState(injectId) {
   return {
@@ -26,7 +25,7 @@ function emptyInjectState(injectId) {
 
 function loadSaved() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(INJECT_RUN_KEY);
     if (!raw) return null;
     return JSON.parse(raw);
   } catch {
@@ -69,13 +68,12 @@ export default function InjectRunner() {
       startedAt,
     };
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      localStorage.setItem(INJECT_RUN_KEY, JSON.stringify(payload));
     } catch {
       /* ignore */
     }
   }, [scenarioId, injectIndex, runLog, timerSec, startedAt]);
 
-  // Countdown only
   useEffect(() => {
     if (!timerRunning) return undefined;
     const id = setInterval(() => {
@@ -125,7 +123,7 @@ export default function InjectRunner() {
     setTimerSec(0);
     setTimerRunning(false);
     try {
-      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(INJECT_RUN_KEY);
     } catch {
       /* ignore */
     }
@@ -373,8 +371,8 @@ export default function InjectRunner() {
 
           {completedCount === injects.length && (
             <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-100/90 leading-relaxed">
-              All injects marked complete for this scenario. Notes are stored in this browser for the AAR panel (next).
-              Use <span className="font-mono">Reset run</span> to clear.
+              All injects marked complete for this scenario. Open <span className="font-mono">AAR &amp; KPIs</span> to
+              review and print. Use <span className="font-mono">Reset run</span> to clear.
             </div>
           )}
         </section>

@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Print styles for one-page AAR export (used later) */
+/* Print: hide chrome, show AAR document */
 @media print {
   body {
     background: white !important;
@@ -9,7 +9,10 @@
   .no-print {
     display: none !important;
   }
-  .print-only {
-    display: block !important;
+  .print-aar {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    max-width: 100% !important;
   }
 }

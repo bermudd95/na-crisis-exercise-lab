@@ -1,6 +1,7 @@
 import { useState } from "react";
 import SchedulePanel from "./components/SchedulePanel.jsx";
 import InjectRunner from "./components/InjectRunner.jsx";
+import AARPanel from "./components/AARPanel.jsx";
 
 /**
  * NA Crisis Exercise Lab — learning MVP.
@@ -63,12 +64,7 @@ export default function App() {
         {panel === "about" && <AboutPanel onStart={() => setPanel("schedule")} />}
         {panel === "schedule" && <SchedulePanel />}
         {panel === "runner" && <InjectRunner />}
-        {panel === "aar" && (
-          <Placeholder
-            title="AAR & KPIs"
-            note="Readiness metrics, open mitigations, and print-ready one-page AAR — next. Will read inject-run notes from this browser."
-          />
-        )}
+        {panel === "aar" && <AARPanel />}
       </main>
 
       <footer className="border-t border-slate-800 py-6 text-center text-xs text-slate-600 font-mono no-print">
@@ -99,7 +95,7 @@ function AboutPanel({ onStart }) {
       </div>
 
       <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-4 sm:p-6 space-y-4">
-        <h3 className="text-sm font-semibold text-white">What you will build through</h3>
+        <h3 className="text-sm font-semibold text-white">Modules</h3>
         <ol className="space-y-3 text-sm text-slate-400 list-decimal list-inside leading-relaxed">
           <li>
             <span className="text-slate-200 font-medium">Exercise schedule</span> — Filter by Office, Production Studio,
@@ -110,38 +106,27 @@ function AboutPanel({ onStart }) {
             optional timer, and stakeholder checkboxes (RPS, Business Resiliency, WHS, BTAT, Local LE).
           </li>
           <li>
-            <span className="text-slate-200 font-medium">AAR &amp; KPIs</span> — Completion rate, response notes, open
-            mitigations, and a print/PDF-friendly one-page after-action report.
+            <span className="text-slate-200 font-medium">AAR &amp; KPIs</span> — Schedule health, inject completion, open
+            mitigations, and a print-friendly one-page after-action report.
           </li>
         </ol>
-        <div className="flex flex-wrap gap-2 pt-1">
-          <button
-            type="button"
-            onClick={onStart}
-            className="px-4 py-2 rounded-lg text-xs font-mono bg-amber-500/20 border border-amber-500/40 text-amber-100 hover:bg-amber-500/30"
-          >
-            Open exercise schedule
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={onStart}
+          className="mt-1 px-4 py-2 rounded-lg text-xs font-mono bg-amber-500/20 border border-amber-500/40 text-amber-100 hover:bg-amber-500/30"
+        >
+          Open exercise schedule
+        </button>
       </div>
 
       <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-4 sm:p-6 space-y-2">
         <h3 className="text-sm font-semibold text-white">Scope limits</h3>
         <ul className="text-xs text-slate-500 space-y-1.5 list-disc list-inside leading-relaxed">
-          <li>Client-side state (localStorage for inject notes).</li>
+          <li>Client-side state (localStorage for inject notes and mitigations).</li>
           <li>No live risk feeds, no real site data, no operational alerting.</li>
           <li>Behavioral threat content stays awareness/referral-level only.</li>
         </ul>
       </div>
-    </div>
-  );
-}
-
-function Placeholder({ title, note }) {
-  return (
-    <div className="rounded-xl border border-dashed border-slate-700 bg-slate-900/50 p-8 text-center space-y-2">
-      <h2 className="text-lg font-semibold text-white">{title}</h2>
-      <p className="text-sm text-slate-500 max-w-md mx-auto leading-relaxed">{note}</p>
     </div>
   );
 }
